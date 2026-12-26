@@ -20,6 +20,7 @@ This looks like incorrect cpusubtype, but in fact it is the tweak blocking the l
 Prerequisites:
 - Make sure you have theos installed
 - Make sure you have specified your sdks in Makefile
+
 Now you can simply run `make package` or `make package THEOS_PACKAGE_SCHEME=rootless` depending on your jailbreak environment.
 After that install it via sileo/cydia/zebra/ssh.
 
