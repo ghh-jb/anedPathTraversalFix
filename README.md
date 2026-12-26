@@ -2,7 +2,7 @@
 Fix for CVE-2022-32845 - aned path traversal. Patched in iOS 15.6.
 
 This patches weightBufs exploit chain.
-HEre is the log:
+Here is the log:
 ```
 [+] Loading AppleNeuralEngine framework ...OK
 [+] Patching model.hwx with custom initInfo section ... OK

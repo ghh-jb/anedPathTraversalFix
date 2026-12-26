@@ -1,5 +1,7 @@
 #include <Foundation/Foundation.h>
 
+int proc_pidpath(int pid, void * buffer, uint32_t  buffersize);
+
 NSError *_aned_traversal_error(void) {
 	return [NSError errorWithDomain:@"com.apple.aned" code:-1 userInfo:@{NSLocalizedDescriptionKey:@"path traversal rejected"}];
 }
@@ -25,7 +27,7 @@ NSString* in_mem(id options) {
 	return options[@"kANEFIsInMemoryModelTypeKey"];
 }
 
-
+%group anePathTraversalFix
 %hook _ANEServer
 
 - (void)doCompileModel:(id)model csIdentity:(id)csIdentity sandboxExtension:(id)sandboxExtension options:(id)options qos:(unsigned int)qos withReply:(id)reply {
@@ -51,5 +53,16 @@ NSString* in_mem(id options) {
 	}
 	%orig;
 }
-
 %end
+%end
+
+%ctor {
+	char pathbuf[PATH_MAX+1] = {0};
+	if (proc_pidpath(getpid(), pathbuf, sizeof(pathbuf)) <= 0) {
+		return;
+	}
+	if (strcmp(pathbuf, "/usr/libexec/aned") != 0) {
+		return;
+	}
+	%init(anePathTraversalFix);
+}
