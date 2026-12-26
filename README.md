@@ -3,7 +3,7 @@ Fix for CVE-2022-32845 - aned path traversal. Patched in iOS 15.6.
 
 This patches weightBufs exploit chain.
 HEre is the log:
-`
+```
 [+] Loading AppleNeuralEngine framework ...OK
 [+] Patching model.hwx with custom initInfo section ... OK
 [+] Stage 1: Grooming kernel memory ...
@@ -12,7 +12,7 @@ HEre is the log:
 [+] Grooming kernel_map ... FAIL
 [-] Unable to load model.hwx. First make sure the macho->cpusubtype is correct.
 If so, type 'idevicesyslog -u UDID --debug --match AppleH11ANEInterface' to figure out the error
-`
+```
 
 This looks like incorrect cpusubtype, but in fact it is the tweak blocking the loadModel with ../../ in the `kANEFIsInMemoryModelTypeKey`.
 
